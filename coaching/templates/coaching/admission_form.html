@@ -1,0 +1,133 @@
+{% extends 'coaching/base.html' %}
+{% load static %}
+
+{% block title %}Admission Form | Aarya Tuft Shine Classes{% endblock %}
+
+{% block content %}
+<section class="form-page-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="text-center mb-4" data-aos="fade-up">
+                    <span class="section-tag">Admission</span>
+                    <h2 class="section-title">Student Admission Form</h2>
+                    <p class="section-text-center">Fill in the details below carefully. Fields marked
+                        <span class="text-danger">*</span> are required.</p>
+                </div>
+
+                <div class="admission-card" data-aos="fade-up">
+                    <form method="post" novalidate id="admissionForm" class="needs-validation">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Student Name <span class="text-danger">*</span></label>
+                                {{ form.student_name }}
+                                <div class="invalid-feedback">Please enter the student's name.</div>
+                                {% if form.student_name.errors %}<div class="text-danger small mt-1">{{ form.student_name.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Parent's Name <span class="text-danger">*</span></label>
+                                {{ form.parent_name }}
+                                <div class="invalid-feedback">Please enter the parent's name.</div>
+                                {% if form.parent_name.errors %}<div class="text-danger small mt-1">{{ form.parent_name.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Roll Number <span class="text-danger">*</span></label>
+                                {{ form.roll_number }}
+                                <div class="invalid-feedback">Please enter a unique roll number.</div>
+                                {% if form.roll_number.errors %}<div class="text-danger small mt-1">{{ form.roll_number.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                                {{ form.mobile_number }}
+                                <div class="invalid-feedback">Please enter a valid 10-digit mobile number.</div>
+                                {% if form.mobile_number.errors %}<div class="text-danger small mt-1">{{ form.mobile_number.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Email <span class="text-danger">*</span></label>
+                                {{ form.email }}
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Class <span class="text-danger">*</span></label>
+                                {{ form.student_class }}
+                                <div class="invalid-feedback">Please select a class.</div>
+                                {% if form.student_class.errors %}<div class="text-danger small mt-1">{{ form.student_class.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label d-block">Mode <span class="text-danger">*</span></label>
+                                {{ form.mode }}
+                                <div class="invalid-feedback">Please select a mode.</div>
+                                {% if form.mode.errors %}<div class="text-danger small mt-1">{{ form.mode.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                                {{ form.date_of_birth }}
+                                <div class="invalid-feedback">Please select date of birth.</div>
+                                {% if form.date_of_birth.errors %}<div class="text-danger small mt-1">{{ form.date_of_birth.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Gender <span class="text-danger">*</span></label>
+                                {{ form.gender }}
+                                <div class="invalid-feedback">Please select gender.</div>
+                                {% if form.gender.errors %}<div class="text-danger small mt-1">{{ form.gender.errors|first }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Address <span class="text-danger">*</span></label>
+                                {{ form.address }}
+                                <div class="invalid-feedback">Please enter the address.</div>
+                                {% if form.address.errors %}<div class="text-danger small mt-1">{{ form.address.errors|first }}</div>{% endif %}
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-hero-primary btn-lg px-5" id="submitBtn">
+                                <span class="btn-text"><i class="bi bi-send-check me-2"></i>Submit Admission</span>
+                                <span class="btn-spinner d-none">
+                                    <span class="spinner-border spinner-border-sm me-2"></span>Submitting...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Bootstrap client-side validation + loading state on submit
+    (function () {
+        const form = document.getElementById('admissionForm');
+        const submitBtn = document.getElementById('submitBtn');
+        form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            } else {
+                submitBtn.querySelector('.btn-text').classList.add('d-none');
+                submitBtn.querySelector('.btn-spinner').classList.remove('d-none');
+                submitBtn.disabled = true;
+            }
+            form.classList.add('was-validated');
+        }, false);
+    })();
+</script>
+{% endblock %}

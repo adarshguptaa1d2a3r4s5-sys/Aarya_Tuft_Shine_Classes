@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Aarya Tuft Shine Classes{% endblock %}</title>
+    <meta name="description" content="Aarya Tuft Shine Classes - Best Coaching Centre for Class 1 to 8, Online & Offline Classes.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'coaching/css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+    <div class="loader-ring"></div>
+</div>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'coaching:home' %}">
+            <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+            <span class="brand-text">
+                Aarya <span class="brand-highlight">Tuft Shine</span> Classes
+            </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="{% url 'coaching:home' %}#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'coaching:home' %}#about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'coaching:home' %}#facilities">Facilities</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'coaching:home' %}#classes">Classes</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'coaching:contact' %}">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'coaching:dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-admission" href="{% url 'coaching:admission_form' %}">
+                        <i class="bi bi-pencil-square me-1"></i> Admission
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Messages -->
+{% if messages %}
+<div class="container mt-5 pt-4">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Page Content -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4">
+                <h5 class="footer-brand mb-3">
+                    <i class="bi bi-mortarboard-fill me-2"></i>Aarya Tuft Shine Classes
+                </h5>
+                <p class="text-light-50">
+                    Empowering students from Class 1 to Class 8 with quality education,
+                    dedicated mentorship, and result-oriented teaching — online and offline.
+                </p>
+                <div class="social-icons mt-3">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                    <a href="#"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <h6 class="footer-heading">Quick Links</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'coaching:home' %}">Home</a></li>
+                    <li><a href="{% url 'coaching:home' %}#about">About Us</a></li>
+                    <li><a href="{% url 'coaching:home' %}#facilities">Facilities</a></li>
+                    <li><a href="{% url 'coaching:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <h6 class="footer-heading">Programs</h6>
+                <ul class="footer-links">
+                    <li><a href="{% url 'coaching:home' %}#classes">Online Classes</a></li>
+                    <li><a href="{% url 'coaching:home' %}#classes">Offline Classes</a></li>
+                    <li><a href="{% url 'coaching:admission_form' %}">Admission</a></li>
+                    <li><a href="{% url 'coaching:dashboard' %}">Student Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <h6 class="footer-heading">Contact Us</h6>
+                <ul class="footer-links">
+                    <li><i class="bi bi-geo-alt-fill me-2"></i>Greater Noida Sector 16 B, Ajnara homes L 1305</li>
+                    <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+918299460049" class="text-white-50 text-decoration-none">+91 82994 60049</a></li>
+                    <li><i class="bi bi-envelope-fill me-2"></i>anshikapnd971@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <div class="text-center pb-2">
+            <small>&copy; {% now "Y" %} Aarya Tuft Shine Classes. All Rights Reserved.</small>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="{% static 'coaching/js/script.js' %}"></script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,269 @@
+{% extends 'coaching/base.html' %}
+{% load static %}
+
+{% block title %}Aarya Tuft Shine Classes | Best Coaching Centre{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section id="home" class="hero-section">
+    <div class="hero-shapes">
+        <span class="shape shape-1"></span>
+        <span class="shape shape-2"></span>
+        <span class="shape shape-3"></span>
+    </div>
+    <div class="container">
+        <div class="row align-items-center min-vh-hero">
+            <div class="col-lg-6 hero-text" data-aos="fade-right">
+                <span class="badge-pill mb-3"><i class="bi bi-stars me-1"></i> Admissions Open — Class 1 to 8</span>
+                <h1 class="hero-title">
+                    Welcome to <span class="text-gradient">Aarya Tuft Shine Classes</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Building bright futures with personalized attention, expert mentors, and
+                    a proven teaching methodology — available Online and Offline.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'coaching:admission_form' %}" class="btn btn-hero-primary">
+                        <i class="bi bi-pencil-square me-2"></i>Apply for Admission
+                    </a>
+                    <a href="#about" class="btn btn-hero-outline">
+                        <i class="bi bi-play-circle me-2"></i>Learn More
+                    </a>
+                </div>
+                <div class="hero-stats row mt-5 gx-4">
+                    <div class="col-4">
+                        <h3 class="counter">500+</h3>
+                        <p>Happy Students</p>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="counter">10+</h3>
+                        <p>Expert Faculty</p>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="counter">8</h3>
+                        <p>Classes Offered</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center mt-5 mt-lg-0" data-aos="fade-left">
+                <div class="hero-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                         alt="Students learning at Aarya Tuft Shine Classes" class="img-fluid hero-image">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="section about-section">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+                     alt="About Aarya Tuft Shine Classes" class="img-fluid rounded-4 shadow-lg">
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <span class="section-tag">About Us</span>
+                <h2 class="section-title">Nurturing Young Minds Since Day One</h2>
+                <p class="section-text">
+                    Aarya Tuft Shine Classes is a dedicated coaching centre committed to helping
+                    students from Class 1 to Class 8 build a strong academic foundation. We blend
+                    traditional teaching values with modern learning tools to make every concept
+                    simple, engaging, and easy to remember.
+                </p>
+                <p class="section-text">
+                    Our experienced faculty focuses on conceptual clarity, regular practice, and
+                    consistent performance tracking so that every child learns at their own pace
+                    and grows with confidence.
+                </p>
+                <div class="row mt-4 gy-3">
+                    <div class="col-sm-6">
+                        <div class="about-point"><i class="bi bi-check-circle-fill"></i> Experienced & Caring Faculty</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="about-point"><i class="bi bi-check-circle-fill"></i> Personalized Attention</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="about-point"><i class="bi bi-check-circle-fill"></i> Regular Tests & Feedback</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="about-point"><i class="bi bi-check-circle-fill"></i> Online + Offline Flexibility</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why-us" class="section why-us-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-tag">Why Choose Us</span>
+            <h2 class="section-title">What Makes Us Different</h2>
+            <p class="section-text-center">Reasons parents and students trust Aarya Tuft Shine Classes.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+                <div class="feature-card">
+                    <div class="feature-icon bg-icon-1"><i class="bi bi-person-badge"></i></div>
+                    <h5>Expert Mentors</h5>
+                    <p>Highly qualified and experienced teachers dedicated to student success.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon bg-icon-2"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h5>Result Oriented</h5>
+                    <p>Structured curriculum and regular assessments to track real progress.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon bg-icon-3"><i class="bi bi-people"></i></div>
+                    <h5>Small Batches</h5>
+                    <p>Limited batch sizes ensure every student gets individual attention.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon bg-icon-4"><i class="bi bi-laptop"></i></div>
+                    <h5>Online + Offline</h5>
+                    <p>Flexible learning modes to fit every student's needs and schedule.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities" class="section facilities-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-tag">Facilities</span>
+            <h2 class="section-title">Everything Your Child Needs to Excel</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                <div class="facility-card">
+                    <i class="bi bi-book-half facility-icon"></i>
+                    <h5>Well-Equipped Classrooms</h5>
+                    <p>Spacious, well-lit and comfortable classrooms designed for focused learning.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="facility-card">
+                    <i class="bi bi-file-earmark-pdf facility-icon"></i>
+                    <h5>Digital Notes & PDFs</h5>
+                    <p>Downloadable notes, chapter-wise PDFs and practice sheets for every subject.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="facility-card">
+                    <i class="bi bi-camera-video facility-icon"></i>
+                    <h5>Recorded Video Lectures</h5>
+                    <p>Access recorded lessons anytime to revise concepts at your own pace.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="facility-card">
+                    <i class="bi bi-clipboard-check facility-icon"></i>
+                    <h5>Regular Practice Tests</h5>
+                    <p>Weekly tests and practice question banks to strengthen exam readiness.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+                <div class="facility-card">
+                    <i class="bi bi-shield-check facility-icon"></i>
+                    <h5>Safe & Friendly Environment</h5>
+                    <p>A caring, secure and encouraging environment for every student.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                <div class="facility-card">
+                    <i class="bi bi-chat-dots facility-icon"></i>
+                    <h5>Doubt Solving Sessions</h5>
+                    <p>Dedicated sessions to clear doubts and reinforce weak concepts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CLASSES: ONLINE & OFFLINE -->
+<section id="classes" class="section classes-section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-tag">Our Programs</span>
+            <h2 class="section-title">Online & Offline Classes</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="mode-card mode-online">
+                    <div class="mode-icon"><i class="bi bi-laptop"></i></div>
+                    <h4>Online Classes</h4>
+                    <p>Live interactive classes from the comfort of home with digital notes,
+                        recorded sessions and online doubt support.</p>
+                    <ul class="mode-list">
+                        <li><i class="bi bi-check2-circle"></i> Live Interactive Sessions</li>
+                        <li><i class="bi bi-check2-circle"></i> Recorded Video Lectures</li>
+                        <li><i class="bi bi-check2-circle"></i> Downloadable Study Material</li>
+                        <li><i class="bi bi-check2-circle"></i> Flexible Timings</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="mode-card mode-offline">
+                    <div class="mode-icon"><i class="bi bi-building"></i></div>
+                    <h4>Offline Classes</h4>
+                    <p>Classroom-based learning at our coaching centre with direct mentor
+                        interaction and a focused study environment.</p>
+                    <ul class="mode-list">
+                        <li><i class="bi bi-check2-circle"></i> Face-to-Face Teaching</li>
+                        <li><i class="bi bi-check2-circle"></i> Regular Classroom Tests</li>
+                        <li><i class="bi bi-check2-circle"></i> Peer Learning Environment</li>
+                        <li><i class="bi bi-check2-circle"></i> Personal Mentor Guidance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="{% url 'coaching:admission_form' %}" class="btn btn-hero-primary">
+                <i class="bi bi-pencil-square me-2"></i>Enroll Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION (Home Page summary) -->
+<section id="contact" class="section contact-preview-section">
+    <div class="container">
+        <div class="contact-cta-box" data-aos="zoom-in">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-8">
+                    <h3>Have Questions? We're Here to Help!</h3>
+                    <p class="mb-3">Reach out to us for admissions, fee structure, or any queries about our programs.</p>
+                    <div class="d-flex flex-wrap gap-4 mt-2">
+                        <a href="tel:+918299460049" class="text-white text-decoration-none d-flex align-items-center gap-2">
+                            <i class="bi bi-telephone-fill fs-5"></i>
+                            <span><strong>+91 82994 60049</strong></span>
+                        </a>
+                        <a href="mailto:anshikapnd971@gmail.com" class="text-white text-decoration-none d-flex align-items-center gap-2">
+                            <i class="bi bi-envelope-fill fs-5"></i>
+                            <span><strong>anshikapnd971@gmail.com</strong></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'coaching:contact' %}" class="btn btn-hero-light">
+                        <i class="bi bi-chat-left-text me-2"></i>Send Enquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

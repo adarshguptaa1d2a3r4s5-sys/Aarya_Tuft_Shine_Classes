@@ -1,0 +1,77 @@
+{% extends 'coaching/base.html' %}
+{% load static %}
+
+{% block title %}Student Dashboard | Aarya Tuft Shine Classes{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="dashboard-welcome" data-aos="fade-up">
+            <h2>Welcome, {{ student.student_name }} <i class="bi bi-emoji-smile"></i></h2>
+            <p>Roll No: <strong>{{ student.roll_number }}</strong> &nbsp;|&nbsp;
+               You are registered in <strong>{{ student.class_display }}</strong>
+               ({{ student.mode }} Mode)</p>
+        </div>
+
+        <div class="dashboard-select-card" data-aos="fade-up">
+            <h5 class="mb-3"><i class="bi bi-mortarboard me-2"></i>Select Your Class</h5>
+            <p class="text-muted small mb-3">
+                You can only open content for the class you are enrolled in
+                (<strong>{{ student.class_display }}</strong>).
+            </p>
+            <form method="get" action="" id="classSelectForm" class="row g-3 align-items-center">
+                <div class="col-md-6">
+                    <select class="form-select" id="classSelect" name="class_num" onchange="goToClass(this.value)">
+                        <option value="" disabled selected>-- Select a Class --</option>
+                        {% for value, label in class_choices %}
+                        <option value="{{ value }}" {% if value == student.student_class %}data-own="true"{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <button type="button" class="btn btn-hero-primary w-100" onclick="goToClass(document.getElementById('classSelect').value)">
+                        <i class="bi bi-arrow-right-circle me-2"></i>Open Class
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                <a href="{% url 'coaching:class_content' class_num=student.student_class %}" class="dash-quick-card text-decoration-none">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                    <h6>My Class Content</h6>
+                    <p>Go directly to {{ student.class_display }} notes & material.</p>
+                </a>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <a href="{% url 'coaching:contact' %}" class="dash-quick-card text-decoration-none">
+                    <i class="bi bi-headset"></i>
+                    <h6>Need Help?</h6>
+                    <p>Contact our support team for any queries.</p>
+                </a>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <a href="{% url 'coaching:home' %}" class="dash-quick-card text-decoration-none">
+                    <i class="bi bi-house-heart-fill"></i>
+                    <h6>Back to Home</h6>
+                    <p>Explore more about 0
+                    </p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function goToClass(classNum) {
+        if (!classNum) { return; }
+        const base = "{% url 'coaching:class_content' class_num=1 %}".replace('/1/', '/' + classNum + '/');
+        window.location.href = base;
+    }
+</script>
+{% endblock %}

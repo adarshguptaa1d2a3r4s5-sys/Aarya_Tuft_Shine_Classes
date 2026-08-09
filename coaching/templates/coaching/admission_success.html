@@ -1,0 +1,46 @@
+{% extends 'coaching/base.html' %}
+{% load static %}
+
+{% block title %}Admission Successful | Aarya Tuft Shine Classes{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 text-center">
+                <div class="success-card" data-aos="zoom-in">
+                    <div class="success-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+                    <h2 class="mt-4">Admission Submitted Successfully.</h2>
+                    <p class="section-text-center mt-3">
+                        Thank you{% if student %}, <strong>{{ student.student_name }}</strong>{% endif %}!
+                        Your admission form has been received. Our team will contact you shortly
+                        with further details.
+                    </p>
+
+                    {% if student %}
+                    <div class="success-details text-start mt-4">
+                        <div class="row gy-2">
+                            <div class="col-sm-6"><strong>Roll Number:</strong> {{ student.roll_number }}</div>
+                            <div class="col-sm-6"><strong>Class:</strong> {{ student.class_display }}</div>
+                            <div class="col-sm-6"><strong>Mode:</strong> {{ student.mode }}</div>
+                            <div class="col-sm-6"><strong>Mobile:</strong> {{ student.mobile_number }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                        <a href="{% url 'coaching:dashboard' %}" class="btn btn-hero-primary">
+                            <i class="bi bi-speedometer2 me-2"></i>Go to Dashboard
+                        </a>
+                        <a href="{% url 'coaching:home' %}" class="btn btn-hero-outline">
+                            <i class="bi bi-house-door me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
